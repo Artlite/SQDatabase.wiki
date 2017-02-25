@@ -1,4 +1,4 @@
-## Create ```Application``` singleton
+* Create **Application** singleton
 ```java
 public final class CurrentApplication extends Application {
 
@@ -12,7 +12,7 @@ public final class CurrentApplication extends Application {
     }
 }
 ```
-## Register ```Application``` singleton in your ```AndroidManifest.xml```
+* Register **Application** singleton in your **AndroidManifest.xml**
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -29,4 +29,4 @@ public final class CurrentApplication extends Application {
 
 </manifest>
 ```
-## Done, database registered. For now you can start working with ```SQLite``` 
+* Done, database registered. For now you can start working with **SQLite** 
