@@ -31,7 +31,7 @@ For now **SQDatabase** support this object types:
 
 # Object management
 ## Create
-### Create the object user and add ```SQField``` annotation for field that you need to save into database
+Create the object and add ```SQField``` annotation for field that you need to save into database
 ```java
 /**
  * User object
@@ -112,4 +112,15 @@ For **deleting** object you need to call ```SQDatabase.delete(object)```. This c
 ```java
 final User user = //User that was got from database and have the ID as auto increment integer
 SQDatabase.delete(user);
+```
+## Get object from database
+For getting object from database you need to call ```SQDatabase.select(...)```. **WARNING:** Every performing with database executing on main thread, you should call it from background thread. Example:
+```java
+SQDatabase.select(User.class, new SQCursorCallback<User>() {
+      @Nullable
+      @Override
+      public User convert(@NonNull Cursor cursor) {
+          return new User(cursor);
+      }
+});
 ```
