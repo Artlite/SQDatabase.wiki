@@ -1,3 +1,4 @@
 # SQDatabase
-* [Home page](https://github.com/Artlite/SQDatabase/wiki)
-  * [Start working](https://github.com/Artlite/SQDatabase/wiki/Start-working)
+* [Home Page](https://github.com/Artlite/SQDatabase/wiki)
+  * [Start Working](https://github.com/Artlite/SQDatabase/wiki/Start-working)
+  * [Initiate Database](https://github.com/Artlite/SQDatabase/wiki/Intiate-daabase)
