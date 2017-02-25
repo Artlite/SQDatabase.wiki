@@ -1,3 +1,3 @@
 # SQDatabase library
-* [Home page]()<br>
+* [Home page](https://github.com/Artlite/SQDatabase/wiki)
   * [Start working](https://github.com/Artlite/SQDatabase/wiki/Start-working)
