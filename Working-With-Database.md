@@ -53,7 +53,8 @@ public class User implements SQModel {
     private Date creation = new Date();
     @SQField
     private boolean favorite = false;
-    //Address is Parcelable object
+    @SQField
+    private Bitmap avatar;
     @SQField
     private Address address;
 
@@ -92,8 +93,9 @@ public class User implements SQModel {
         this.surname = SQModelHelper.getString(cursor, "surname");
         this.aboutMe = SQModelHelper.getString(cursor, "aboutMe");
         this.creation = SQModelHelper.getDate(cursor, "creation");
-        setFavorite(SQModelHelper.getBoolean(cursor, "favorite"));
         this.address = SQModelHelper.getObject(cursor, Address.CREATOR, "address");
+        this.avatar = SQModelHelper.getBitmap(cursor, "avatar");
+        setFavorite(SQModelHelper.getBoolean(cursor, "favorite"));
     }
 }
 ```
