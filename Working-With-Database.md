@@ -28,7 +28,8 @@ For now **SQDatabase** support this object types:
 7. ```Blob``` which create from ```Parcelable``` object **ONLY**;
 8. ```List``` **IN PROGRESS**;
 9. ```Map``` **IN PROGRESS**;
-10. ```Bitmap```.
+10. ```Bitmap```;
+11. ```SQBitmap```.
 
 # Object management
 ## Create
