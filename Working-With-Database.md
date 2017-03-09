@@ -61,11 +61,69 @@ public class User implements SQModel {
     @SQField
     private boolean favorite = false;
     @SQField
-    private Bitmap avatar;
+    private SQBitmap avatar;
     @SQField
     private Address address;
+    //Lists
+    @SQField
+    private SQBooleanList booleans;
+    @SQField
+    private SQDoubleList doubles;
+    @SQField
+    private SQFloatList floats;
+    @SQField
+    private SQIntegerList integers;
+    @SQField
+    private SQLongList longs;
+    @SQField
+    private SQStringList strings;
+    @SQField
+    private AddressList addresses;
 
-    //... Constructors/Getters/Setters etc.
+    /**
+     * Constructor which provide the create {@link User} from
+     *
+     * @param name    user name
+     * @param surname user surname
+     * @param aboutMe user information
+     */
+    public User(@Nullable final String name,
+                @Nullable final String surname,
+                @Nullable final String aboutMe,
+                @Nullable final Bitmap avatar) {
+        this.name = name;
+        this.surname = surname;
+        this.aboutMe = aboutMe;
+        this.avatar = new SQBitmap(avatar, K_MAX_WIDTH, K_MAX_HEIGHT);
+        this.address = new Address();
+        //List functional
+        this.addresses = new AddressList();
+        this.longs = new SQLongList();
+        this.booleans = new SQBooleanList();
+        this.doubles = new SQDoubleList();
+        this.floats = new SQFloatList();
+        this.integers = new SQIntegerList();
+        this.strings = new SQStringList();
+        //Fill lists
+        this.addresses.addAll(Arrays.asList(new Address(), new Address()));
+        this.longs.addAll(Arrays.asList(new Long(10), new Long(20), new Long(30)));
+        this.booleans.addAll(Arrays.asList(true, false, false));
+        this.doubles.addAll(Arrays.asList(12.3, 12.5, 15.0));
+        this.floats.addAll(Arrays.asList(new Float(12.3), new Float(12.5), new Float(15.0)));
+        this.integers.addAll(Arrays.asList(12, 13, 15));
+        this.strings.addAll(Arrays.asList(SQRandomHelper.generateString(10),
+                SQRandomHelper.generateString(10),
+                SQRandomHelper.generateString(10)));
+    }
+
+    /**
+     * Method which provide the creating {@link User} from {@link Cursor}
+     *
+     * @param cursor instance of {@link Cursor}
+     */
+    public User(@NonNull final Cursor cursor) {
+        apply(cursor);
+    }
 
     /**
      * Method which provide the getting of the ID fro {@link SQModel}
@@ -101,7 +159,14 @@ public class User implements SQModel {
         this.aboutMe = SQModelHelper.getString(cursor, "aboutMe");
         this.creation = SQModelHelper.getDate(cursor, "creation");
         this.address = SQModelHelper.getObject(cursor, Address.CREATOR, "address");
-        this.avatar = SQModelHelper.getBitmap(cursor, "avatar");
+        this.avatar = SQModelHelper.getObject(cursor, SQBitmap.CREATOR, "avatar");
+        //Get lists
+        this.addresses = SQModelHelper.getList(cursor, AddressList.CREATOR, "addresses");
+        this.booleans = SQModelHelper.getList(cursor, SQListType.BOOLEAN, "booleans");
+        this.doubles = SQModelHelper.getList(cursor, SQListType.DOUBLE, "doubles");
+        this.floats = SQModelHelper.getList(cursor, SQListType.FLOAT, "floats");
+        this.integers = SQModelHelper.getList(cursor, SQListType.INTEGER, "integers");
+        this.strings = SQModelHelper.getList(cursor, SQListType.STRING, "strings");
         setFavorite(SQModelHelper.getBoolean(cursor, "favorite"));
     }
 }
