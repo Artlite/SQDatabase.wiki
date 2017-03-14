@@ -26,7 +26,7 @@ For now **SQDatabase** support this object types:
 5. ```String```;
 6. ```Date```;
 7. ```Blob``` which create from ```Parcelable``` object **ONLY**;
-9. ```Map``` **IN PROGRESS**;
+9. ```SQMap``` ;
 10. ```Bitmap```;
 11. ```SQBitmap```;
 12. ```SQBooleanList```;
